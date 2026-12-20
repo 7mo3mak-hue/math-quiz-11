@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14315c">
+<title>كويز مفردات الوحدة ٥ — الحادي عشر</title>
+<style>
+  :root{
+    --navy:#14315c; --navy-2:#1e4176; --gold:#d4a13a;
+    --bg:#f4f6fb; --card:#ffffff; --ink:#16233a; --muted:#6b7a90;
+    --line:#e4e9f2; --green:#12905a; --green-bg:#e8f8ef;
+    --red:#cf2f3d; --red-bg:#fdecee; --blue:#1f6feb;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+    font-size:17px; line-height:1.8;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 14px 40px}
+  header{
+    position:sticky; top:0; z-index:20;
+    background:linear-gradient(180deg,var(--navy),var(--navy-2));
+    color:#fff; padding:calc(10px + env(safe-area-inset-top)) 0 12px;
+    box-shadow:0 6px 18px rgba(15,32,60,.18);
+  }
+  header .inner{max-width:640px;margin:0 auto;padding:0 14px}
+  .hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .htitle{font-size:15px;font-weight:700;letter-spacing:.2px;opacity:.95}
+  .hstats{display:flex;gap:8px;font-size:13px}
+  .pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .bar{height:7px;border-radius:999px;background:rgba(255,255,255,.18);margin-top:10px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--gold),#f2c66a);border-radius:999px;transition:width .3s ease}
+  .card{
+    background:var(--card);border-radius:20px;padding:18px 16px;margin-top:16px;
+    box-shadow:0 2px 10px rgba(20,49,92,.06);border:1px solid var(--line);
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .chip{font-size:12px;color:var(--navy);background:#eef3fb;border:1px solid #dfe8f6;border-radius:999px;padding:3px 10px}
+  .chip.gold{background:#fdf6e6;border-color:#f2e2bb;color:#8a6314}
+  .stem{font-size:18px;font-weight:600;line-height:1.9;margin:4px 0 14px;direction:ltr;text-align:left}
+  .stem u{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+  .opts{display:flex;flex-direction:column;gap:10px;direction:ltr}
+  .opt{
+    display:flex;align-items:center;gap:10px;width:100%;text-align:left;direction:ltr;
+    background:#fbfcfe;border:1.5px solid var(--line);border-radius:16px;
+    padding:13px 14px;font-size:17px;font-family:inherit;color:var(--ink);
+    min-height:54px;cursor:pointer;transition:background .15s,border-color .15s,transform .05s;
+  }
+  .opt:active{transform:scale(.995)}
+  .opt .badge{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1.5px solid #c9d3e3;
+    display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--navy);
+    background:#fff;
+  }
+  .opt .txt{flex:1;unicode-bidi:isolate}
+  .opt.correct{background:var(--green-bg);border-color:#7fd3a8}
+  .opt.correct .badge{background:var(--green);border-color:var(--green);color:#fff}
+  .opt.wrong{background:var(--red-bg);border-color:#f0a9b1}
+  .opt.wrong .badge{background:var(--red);border-color:var(--red);color:#fff}
+  .opt.dim{opacity:.62}
+  .opt[disabled]{cursor:default}
+  .wrow{display:flex;gap:8px;direction:ltr;align-items:stretch}
+  .inp{
+    flex:1;min-width:0;min-height:54px;border:1.5px solid var(--line);border-radius:16px;
+    padding:12px 14px;font-size:17px;font-family:inherit;background:#fbfcfe;color:var(--ink);outline:none;
+  }
+  .inp:focus{border-color:var(--blue);background:#fff}
+  .inp:disabled{background:#f1f4fa;color:var(--muted)}
+  .check{
+    flex:0 0 auto;border:0;border-radius:16px;background:var(--navy);color:#fff;
+    font-weight:800;font-size:16px;padding:0 18px;min-height:54px;cursor:pointer;font-family:inherit;
+  }
+  .check:disabled{opacity:.45;cursor:default}
+  .fb{margin-top:14px;border-radius:16px;padding:14px;border:1px solid var(--line);background:#f8fafd;display:none}
+  .fb.show{display:block;animation:pop .18s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .fb .head{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;margin-bottom:8px}
+  .fb.ok .head{color:var(--green)}
+  .fb.no .head{color:var(--red)}
+  .fb .row{margin:8px 0;font-size:16px;line-height:1.95}
+  .fb .lab{font-weight:800;color:var(--navy);font-size:15px}
+  .fb .ansval{font-weight:700;color:var(--green)}
+  .fb .en{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .next{
+    display:none;width:100%;margin-top:14px;border:0;border-radius:16px;padding:15px;
+    background:var(--navy);color:#fff;font-size:17px;font-weight:800;font-family:inherit;
+    min-height:54px;cursor:pointer;
+  }
+  .next.show{display:block}
+  .next:active{background:var(--navy-2)}
+  .result{text-align:center;padding:8px 4px 4px}
+  .score{
+    width:150px;height:150px;border-radius:50%;margin:8px auto 14px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:conic-gradient(var(--gold) calc(var(--p)*1%), #e9eef6 0);
+    position:relative;
+  }
+  .score::after{content:"";position:absolute;inset:10px;background:#fff;border-radius:50%}
+  .score .val{position:relative;z-index:1;font-size:34px;font-weight:800;color:var(--navy);line-height:1.2}
+  .score .sub{position:relative;z-index:1;font-size:13px;color:var(--muted)}
+  .msg{font-size:19px;font-weight:800;margin:6px 0 4px}
+  .msub{color:var(--muted);font-size:15px;margin-bottom:14px}
+  .stats{display:flex;gap:10px;justify-content:center;margin:10px 0 4px;flex-wrap:wrap}
+  .stat{background:#f4f7fc;border:1px solid var(--line);border-radius:14px;padding:10px 16px;min-width:96px}
+  .stat b{display:block;font-size:20px;color:var(--navy)}
+  .stat span{font-size:12.5px;color:var(--muted)}
+  .review{margin-top:18px;text-align:right}
+  .review h3{font-size:16px;margin:0 0 10px;color:var(--navy)}
+  .rq{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fbfcfe}
+  .rq .q{font-weight:700;font-size:15.5px;line-height:1.9;direction:ltr;text-align:left}
+  .rq .a{font-size:14.5px;color:var(--green);font-weight:700;margin-top:6px}
+  .rq .w{font-size:14px;color:var(--muted);margin-top:4px}
+  .rq .en{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .restart{width:100%;margin-top:16px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);
+    border-radius:16px;padding:14px;font-size:17px;font-weight:800;font-family:inherit;min-height:54px;cursor:pointer}
+  .foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:22px;line-height:1.9}
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <div class="hrow">
+      <div class="htitle">كويز مفردات الوحدة ٥</div>
+      <div class="hstats">
+        <span class="pill" id="pProg">سؤال 1 من 62</span>
+        <span class="pill" id="pScore">صح: 0</span>
+      </div>
+    </div>
+    <div class="bar"><i id="pBar"></i></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="app"></div>
+  <div class="foot">
+    أسئلة الوحدة الخامسة من كتاب اللغة الإنجليزية — الصف الحادي عشر<br>
+    اختيار من متعدد + صحّح الصيغة · مرتبة زي الكتاب · صفحات 286 إلى 289
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"type": "mcq", "n": 1, "sec": "اختيار من متعدد", "page": "ص 286", "stem": "The number of endangered species is increasing at an alarming rate, causing serious concern among environmentalists. What does alarming rate mean in this context?", "opts": ["A slow change that causes little concern.", "A regular level that remains unchanged.", "A speed or level that causes worry because it is increasing quickly.", "A natural process that happens every year."], "ans": 2, "why": "alarming rate = معدل أو سرعة بتزيد بشكل مقلق وخطير، مش تغيّر بطيء ولا حاجة طبيعية بتحصل كل سنة."}, {"type": "mcq", "n": 2, "sec": "اختيار من متعدد", "page": "ص 286", "stem": "Protecting forests helps maintain biodiversity by supporting many different species of plants and animals. What does biodiversity mean in this context?", "opts": ["The variety of plant and animal life.", "The movement of animals from one place to another.", "The amount of rainfall in a natural area.", "The process of growing crops on farmland."], "ans": 0, "why": "biodiversity = تنوّع الحياة النباتية والحيوانية في مكان واحد، وده اللي الجملة نفسها بتقوله: أنواع مختلفة من النباتات والحيوانات."}, {"type": "mcq", "n": 3, "sec": "اختيار من متعدد", "page": "ص 286", "stem": "Scientists warn that ocean acidification can harm marine organisms that depend on stable water conditions. What does acidification mean in this context?", "opts": ["The process of making water cleaner.", "The process of becoming more acidic.", "The movement of salt through seawater.", "The gradual warming of deep oceans."], "ans": 1, "why": "acidification جاية من acid (حمض) = العملية إن المية تبقى أكثر حمضية، وده اللي بيأذي الكائنات البحرية."}, {"type": "mcq", "n": 4, "sec": "اختيار من متعدد", "page": "ص 286", "stem": "The number of trees being lost each year has reached an alarming rate, causing environmental groups to demand urgent action. Which situation is the clearest example of an &quot;alarming rate&quot;?", "opts": ["A population changes slightly over several decades.", "A problem remains at the same level for many years.", "Pollution increases so quickly that experts become seriously worried.", "A town records the same amount of waste every month."], "ans": 2, "why": "كلمة alarming معناها إن الحاجة بتزيد بسرعة لدرجة إن الخبراء يقلقوا جدًا؛ فالمثال الواضح هو التلوث اللي بيزيد بسرعة مخيفة."}, {"type": "mcq", "n": 5, "sec": "اختيار من متعدد", "page": "ص 286", "stem": "The intensity of the storm increased as the winds became stronger and more destructive. What does intensity mean in this context?", "opts": ["The duration of an event.", "The strength or degree of something.", "The exact location of an event.", "The frequency of something happening."], "ans": 1, "why": "intensity = قوة أو درجة الشيء، والجملة نفسها بتفسّرها: الرياح بقت أقوى وأكثر تدميرًا."}, {"type": "mcq", "n": 6, "sec": "اختيار من متعدد", "page": "ص 286", "stem": "Rising ocean temperatures can cause coral bleaching, leaving reefs pale and damaged. What does bleaching mean in this context?", "opts": ["The process of losing color.", "The process of growing rapidly.", "The process of becoming harder.", "The process of producing oxygen."], "ans": 0, "why": "bleaching = فقدان اللون، والجملة بتقول إن الشعاب بقت pale (باهتة) وتالفة."}, {"type": "mcq", "n": 7, "sec": "اختيار من متعدد", "page": "ص 286", "stem": "Rising temperatures have caused rapid melting ice in some mountain regions, reducing the size of glaciers. Which situation is the clearest example of &quot;melting ice&quot;?", "opts": ["Water freezes overnight when temperatures fall below zero.", "Snow falls heavily on a mountain during winter.", "A glacier becomes covered by fresh snow.", "Solid ice turns into liquid water because of higher temperatures."], "ans": 3, "why": "melting ice = الجليد الصلب يتحوّل لمية سائلة بسبب ارتفاع الحرارة، وده اللي بيقلّل حجم المثالج."}, {"type": "mcq", "n": 8, "sec": "اختيار من متعدد", "page": "ص 286", "stem": "After long discussions, scientists reached a consensus that stronger environmental action was necessary. What does consensus mean in this context?", "opts": ["A disagreement between two researchers.", "A private opinion held by one person.", "A general agreement among a group of people.", "A formal warning about future risks."], "ans": 2, "why": "consensus = اتفاق عام بين مجموعة ناس بعد نقاش طويل، مش رأي فردي ولا خلاف."}, {"type": "mcq", "n": 9, "sec": "اختيار من متعدد", "page": "ص 286", "stem": "Farmers prefer fertile soil because it can support the healthy growth of crops. What does fertile mean in this context?", "opts": ["Unable to hold enough water.", "Damaged by pollution and chemicals.", "Able to produce many plants or crops.", "Covered completely by rocks."], "ans": 2, "why": "fertile soil = تربة خصبة قادرة تنتج نباتات ومحاصيل كتير."}, {"type": "mcq", "n": 10, "sec": "اختيار من متعدد", "page": "ص 287", "stem": "The greenhouse effect helps warm the Earth when gases in the atmosphere trap heat. What does greenhouse effect mean in this context?", "opts": ["The process in which gases trap heat and warm the Earth.", "The process by which plants release oxygen into the air.", "The movement of warm water through the oceans.", "The reduction of pollution caused by renewable energy."], "ans": 0, "why": "greenhouse effect = الغازات في الغلاف الجوي بتحتجز الحرارة فتدفّي الأرض، وده نص الجملة بالحرف."}, {"type": "mcq", "n": 11, "sec": "اختيار من متعدد", "page": "ص 287", "stem": "As the storm approached the coast, its intensity increased, with stronger winds and heavier rain. Which situation is the clearest example of increasing &quot;intensity&quot;?", "opts": ["A storm moves from one country to another.", "A storm lasts for fewer hours than expected.", "A storm changes direction before reaching the coast.", "A storm becomes much stronger and more destructive."], "ans": 3, "why": "زيادة الـ intensity = العاصفة بقت أقوى وأكثر تدميرًا، مش تغيير مكان أو مدة."}, {"type": "mcq", "n": 12, "sec": "اختيار من متعدد", "page": "ص 287", "stem": "The number of endangered species is increasing at a/an ........., causing serious concern among environmentalists.", "opts": ["alarming rate", "average level", "stable pace", "normal pattern"], "ans": 0, "why": "التعبير الثابت هو alarming rate = معدل مقلق، زي ما جاء في أول سؤال في الصفحة اللي قبلها."}, {"type": "mcq", "n": 13, "sec": "اختيار من متعدد", "page": "ص 287", "stem": "Protecting forests helps maintain ......... by providing habitats for many different species.", "opts": ["acidification", "biodiversity", "bleaching", "intensity"], "ans": 1, "why": "توفير مواطن لانواع مختلفة = الحفاظ على التنوّع الحيوي biodiversity."}, {"type": "mcq", "n": 14, "sec": "اختيار من متعدد", "page": "ص 287", "stem": "Scientists are studying ocean ......... because increasing acidity can damage coral reefs.", "opts": ["consensus", "fertility", "acidification", "biodiversity"], "ans": 2, "why": "زيادة الحمضية في المحيطات = ocean acidification، وده اللي بيأذي الشعاب المرجانية."}, {"type": "mcq", "n": 15, "sec": "اختيار من متعدد", "page": "ص 287", "stem": "The ......... of the storm increased as winds became stronger.", "opts": ["fraction", "consensus", "biodiversity", "intensity"], "ans": 3, "why": "لما الرياح تبقى أقوى، قوة أو شدة العاصفة (intensity) هي اللي بتزيد."}, {"type": "mcq", "n": 16, "sec": "اختيار من متعدد", "page": "ص 287", "stem": "Unusually warm seawater can cause coral ........., making reefs lose their natural colour.", "opts": ["acidification", "bleaching", "fertility", "extinction"], "ans": 1, "why": "فقدان اللون الطبيعي للشعاب = coral bleaching."}, {"type": "mcq", "n": 17, "sec": "اختيار من متعدد", "page": "ص 287", "stem": "Scientists reached a ......... that urgent environmental action was necessary.", "opts": ["fraction", "disagreement", "consensus", "prediction"], "ans": 2, "why": "وصلوا لاتفاق = reached a consensus."}, {"type": "mcq", "n": 18, "sec": "اختيار من متعدد", "page": "ص 287", "stem": "Only a small ......... of the country's electricity currently comes from solar power.", "opts": ["fraction", "intensity", "consensus", "majority"], "ans": 0, "why": "fraction = جزء صغير من الكل؛ small fraction = نسبة صغيرة جدًا."}, {"type": "mcq", "n": 19, "sec": "اختيار من متعدد", "page": "ص 287", "stem": "Farmers prefer ......... soil because it can support healthy crops and high agricultural production.", "opts": ["barren", "fertile", "polluted", "rocky"], "ans": 1, "why": "التربة اللي بتدعم محاصيل كتير هي fertile (خصبة)، وعكسها barren."}, {"type": "mcq", "n": 20, "sec": "اختيار من متعدد", "page": "ص 287", "stem": "Carbon dioxide contributes to the ......... by trapping heat in the Earth's atmosphere.", "opts": ["climate zone", "water cycle", "greenhouse effect", "ocean current"], "ans": 2, "why": "احتجاز الحرارة في الغلاف الجوي = greenhouse effect (ظاهرة الاحتباس الحراري)."}, {"type": "mcq", "n": 21, "sec": "اختيار من متعدد", "page": "ص 287", "stem": "Longer droughts, hotter summers, and changing rainfall patterns are widely linked to .........", "opts": ["climate change", "coral intensity", "soil bleaching", "biodiversity"], "ans": 0, "why": "جفاف أطول وصيف أسخن وأمطار متغيرة كلها مظاهر مرتبطة بتغيّر المناخ climate change."}, {"type": "mcq", "n": 22, "sec": "اختيار من متعدد", "page": "ص 287", "stem": "Rising temperatures are causing ......... in glaciers and polar regions, adding more water to the oceans.", "opts": ["acidification", "heavy rainfall", "rising winds", "melting ice"], "ans": 3, "why": "الجليد اللي بيدوب ويزوّد مية البحار = melting ice."}, {"type": "mcq", "n": 23, "sec": "اختيار من متعدد", "page": "ص 287", "stem": "Many low-lying islands are threatened by ........., which can increase the risk of coastal flooding.", "opts": ["soil erosion", "rising sea level", "strong winds", "ocean bleaching"], "ans": 1, "why": "الجزر المنخفضة مهددة بارتفاع منسوب البحر rising sea level اللي بيزوّد خطر الفيضان الساحلي."}, {"type": "mcq", "n": 24, "sec": "اختيار من متعدد", "page": "ص 288", "stem": "&quot;Farmers prefer <u>fertile</u> soil because it produces healthy crops.&quot; The underlined adjective is closest in meaning to .........", "opts": ["barren", "infertile", "dry", "productive"], "ans": 3, "why": "fertile = منتج وبيطلع محاصيل صحية، وأقرب معنى ليه productive؛ الباقي كله معاني سلبية (عقيم/جاف)."}, {"type": "mcq", "n": 25, "sec": "اختيار من متعدد", "page": "ص 288", "stem": "&quot;The <u>intensity</u> of the storm increased as the winds became stronger.&quot; The underlined noun is closest in meaning to .........", "opts": ["mildness", "strength", "calmness", "weakness"], "ans": 1, "why": "intensity = القوة أو الشدة، يعني strength."}, {"type": "mcq", "n": 26, "sec": "اختيار من متعدد", "page": "ص 288", "stem": "&quot;The region experienced <u>extreme</u> temperatures during the heatwave.&quot; The underlined adjective is closest in meaning to .........", "opts": ["mild", "reasonable", "severe", "moderate"], "ans": 2, "why": "extreme = شديد جدًا أو قاصي، يعني severe."}, {"type": "mcq", "n": 27, "sec": "اختيار من متعدد", "page": "ص 288", "stem": "&quot;The city is facing <u>rising</u> demand for clean energy.&quot; The underlined adjective is closest in meaning to .........", "opts": ["declining", "increasing", "falling", "reducing"], "ans": 1, "why": "rising = بيزيد، يعني increasing، وعكسها declining / falling."}, {"type": "mcq", "n": 28, "sec": "اختيار من متعدد", "page": "ص 288", "stem": "&quot;Some environmental damage may become <u>irreversible</u> if action is delayed.&quot; The underlined adjective is closest in meaning to .........", "opts": ["temporary", "changeable", "permanent", "reversible"], "ans": 2, "why": "irreversible = مينفعش يرجع زي ما كان، يعني دايم permanent."}, {"type": "mcq", "n": 29, "sec": "اختيار من متعدد", "page": "ص 288", "stem": "&quot;Scientists observed coral <u>bleaching</u> after a period of unusually warm water.&quot; The underlined noun is closest in meaning to .........", "opts": ["darkening", "fading", "coloring", "pigmentation"], "ans": 1, "why": "bleaching = فقدان اللون، يعني بهتان fading."}, {"type": "mcq", "n": 30, "sec": "اختيار من متعدد", "page": "ص 288", "stem": "&quot;Factories may <u>release</u> harmful gases into the atmosphere.&quot; The underlined verb is closest in meaning to .........", "opts": ["emit", "retain", "contain", "hold"], "ans": 0, "why": "release gases = emit gases = يطلق غازات في الجو."}, {"type": "mcq", "n": 31, "sec": "اختيار من متعدد", "page": "ص 288", "stem": "&quot;Only a small <u>fraction</u> of the original forest still remains.&quot; The underlined noun is closest in meaning to .........", "opts": ["total", "entirety", "portion", "whole"], "ans": 2, "why": "fraction = جزء من الكل، يعني portion؛ الباقي معناه الكل."}, {"type": "mcq", "n": 32, "sec": "اختيار من متعدد", "page": "ص 288", "stem": "&quot;There was a strong <u>consensus</u> among the experts about the need for urgent action.&quot; The underlined noun has an antonymous meaning to .........", "opts": ["accord", "unanimity", "agreement", "disagreement"], "ans": 3, "why": "consensus = اتفاق؛ فالمطلوب عكسه، يعني disagreement (اختلاف)."}, {"type": "mcq", "n": 33, "sec": "اختيار من متعدد", "page": "ص 288", "stem": "The sudden shortage of clean water created a serious ......... for the whole community.", "opts": ["pattern", "crisis", "habitat", "harvest"], "ans": 1, "why": "نقص حاد ومفاجئ في المية النضيفة = أزمة crisis."}, {"type": "mcq", "n": 34, "sec": "اختيار من متعدد", "page": "ص 288", "stem": "Engineers are developing ......... solutions to help cities reduce energy consumption.", "opts": ["coastal", "frequent", "irreversible", "innovative"], "ans": 3, "why": "حلول جديدة لتقليل استهلاك الطاقة = innovative (مبتكرة)."}, {"type": "mcq", "n": 35, "sec": "اختيار من متعدد", "page": "ص 288", "stem": "Burning ......... such as coal, oil, and natural gas releases greenhouse gases.", "opts": ["ice sheets", "coral reefs", "fossil fuels", "glaciers"], "ans": 2, "why": "الفحم والبتول والغاز الطبيعي = fossil fuels (وقود حفري)."}, {"type": "mcq", "n": 36, "sec": "اختيار من متعدد", "page": "ص 288", "stem": "Scientists warn that the loss of some ecosystems could become ......... if action is delayed.", "opts": ["temporary", "reversible", "moderate", "irreversible"], "ans": 3, "why": "لو اتأخرنا في التصرف، الخسارة ممكن تبقى مينفعش تتصلح = irreversible."}, {"type": "mcq", "n": 37, "sec": "اختيار من متعدد", "page": "ص 288", "stem": "Each vehicle produces a certain amount of carbon ......... when fuel is burned.", "opts": ["emission", "adaptation", "extinction", "irrigation"], "ans": 0, "why": "carbon emission = انبعاث الكربون الناتج عن حرق الوقود."}, {"type": "mcq", "n": 38, "sec": "اختيار من متعدد", "page": "ص 288", "stem": "Regular emergency drills can improve a community's ......... for floods and storms.", "opts": ["agriculture", "advocacy", "preparedness", "biodiversity"], "ans": 2, "why": "التدريبات المنتظمة بتحسّن الاستعداد للكوارث = preparedness."}, {"type": "mcq", "n": 39, "sec": "اختيار من متعدد", "page": "ص 288", "stem": "Habitat destruction can push endangered animals closer to .........", "opts": ["extinction", "emission", "harvest", "adaptation"], "ans": 0, "why": "تدمير الموطن بيقرّب الحيوانات المهددة من الانقراض extinction."}, {"type": "mcq", "n": 40, "sec": "اختيار من متعدد", "page": "ص 288", "stem": "Mountain ......... are shrinking as global temperatures continue to rise.", "opts": ["coral reefs", "glaciers", "habitats", "harvests"], "ans": 1, "why": "اللي بيصغر مع ارتفاع الحرارة هو المثالج glaciers."}, {"type": "mcq", "n": 41, "sec": "اختيار من متعدد", "page": "ص 288", "stem": "Unpredictable rainfall can reduce farmers' ......... and lead to food shortages.", "opts": ["emissions", "harvests", "habitats", "climates"], "ans": 1, "why": "أمطار غير متوقعة بتقلل المحصول harvests، وده بيؤدي لنقص الغذاء."}, {"type": "mcq", "n": 42, "sec": "اختيار من متعدد", "page": "ص 288", "stem": "Severe flooding destroyed many homes and left hundreds of families .........", "opts": ["fertile", "coastal", "prepared", "homeless"], "ans": 3, "why": "بيوت اتدمرت، فالعائلات بقت من غير مأوى homeless."}, {"type": "mcq", "n": 43, "sec": "اختيار من متعدد", "page": "ص 288", "stem": "Better irrigation can increase crop ......... without using much more land.", "opts": ["threat", "yield", "fraction", "emission"], "ans": 1, "why": "crop yield = كمية المحصول، والري الأحسن بيزيدها."}, {"type": "mcq", "n": 44, "sec": "اختيار من متعدد", "page": "ص 288", "stem": "Some industrial processes ......... harmful gases into the atmosphere.", "opts": ["absorb", "contain", "release", "preserve"], "ans": 2, "why": "المصانع بتطلق غازات ضارة في الجو = release."}, {"type": "mcq", "n": 45, "sec": "اختيار من متعدد", "page": "ص 288", "stem": "A prolonged ......... can leave farmers without enough water for their crops.", "opts": ["hurricane", "drought", "emission", "flood"], "ans": 1, "why": "فترة طويلة من غير مية كافية = drought (جفاف)."}, {"type": "mcq", "n": 46, "sec": "اختيار من متعدد", "page": "ص 288", "stem": "Rising temperatures are a serious ......... to many species that cannot adapt quickly.", "opts": ["benefit", "solution", "opportunity", "threat"], "ans": 3, "why": "ارتفاع الحرارة خطر threat على الأنواع اللي مش بتتأقلم بسرعة."}, {"type": "mcq", "n": 47, "sec": "اختيار من متعدد", "page": "ص 289", "stem": "Certain gases ......... heat in the atmosphere and contribute to global warming.", "opts": ["release", "reflect", "remove", "trap"], "ans": 3, "why": "الغازات بتحتجز الحرارة = trap heat، وده اللي بيسبب الاحتباس الحراري."}, {"type": "mcq", "n": 48, "sec": "اختيار من متعدد", "page": "ص 289", "stem": "Countries must work ......... because climate change cannot be solved by one nation.", "opts": ["individually", "separately", "collectively", "independently"], "ans": 2, "why": "مشكلة عالمية مش بتتحل بدولة واحدة، فالشغل لازم يكون جماعي collectively."}, {"type": "mcq", "n": 49, "sec": "اختيار من متعدد", "page": "ص 289", "stem": "The national park protects several endangered ......... that are rarely found elsewhere.", "opts": ["climates", "continents", "emissions", "species"], "ans": 3, "why": "اللي بيتحمي ويكون نادر هو الأنواع species."}, {"type": "mcq", "n": 50, "sec": "اختيار من متعدد", "page": "ص 289", "stem": "Destroying a forest can remove the natural ......... of many animals.", "opts": ["atmosphere", "habitat", "continent", "harvest"], "ans": 1, "why": "الغابة هي الموطن الطبيعي habitat للحيوانات."}, {"type": "mcq", "n": 51, "sec": "اختيار من متعدد", "page": "ص 289", "stem": "Species living in very specific environments may ......... when temperatures and rainfall change quickly.", "opts": ["struggle to adapt", "recover immediately", "remain unaffected", "expand naturally"], "ans": 0, "why": "تغيّر سريع في الحرارة والأمطار معناه صعوبة في التأقلم struggle to adapt."}, {"type": "mcq", "n": 52, "sec": "اختيار من متعدد", "page": "ص 289", "stem": "Emergency drills, evacuation plans, and warning systems can improve .........", "opts": ["disaster preparedness", "industrial production", "food consumption", "economic growth"], "ans": 0, "why": "تدريبات وإخلاء وتحذير = استعداد للكوارث disaster preparedness."}, {"type": "write", "n": 1, "sec": "صحّح الصيغة", "page": "ص 289", "stem": "Rising sea levels ......... (threat) the safety of coastal communities worldwide.", "ans": "threaten", "why": "threat اسم، والجملة محتاجة فعل، فالفعل هو threaten: ارتفاع منسوب البحر بيهدد أمان المجتمعات الساحلية."}, {"type": "write", "n": 2, "sec": "صحّح الصيغة", "page": "ص 289", "stem": "The rate of glacier melting is ......... (alarm) experts across the globe.", "ans": "alarming", "why": "alarm بتتحول لصفة alarming، وتركيب is + صفة + مفعول معناه إن المعدل بيقلق الخبراء."}, {"type": "write", "n": 3, "sec": "صحّح الصيغة", "page": "ص 289", "stem": "Repeated ......... (bleach) events have severely damaged the Great Barrier Reef.", "ans": "bleaching", "why": "قبل الاسم events محتاجين اسم يوصفها، وهو bleaching من الفعل bleach."}, {"type": "write", "n": 4, "sec": "صحّح الصيغة", "page": "ص 289", "stem": "The ......... (urge) of the climate crisis grows stronger every year.", "ans": "urgency", "why": "المطلوب اسم بعد The، والاسم من urge هو urgency = الإلحاح أو الخطورة العاجلة."}, {"type": "write", "n": 5, "sec": "صحّح الصيغة", "page": "ص 289", "stem": "Many species are unable to ......... (adaptation) quickly enough to survive changing conditions.", "ans": "adapt", "why": "بعد to be unable to بنحتاج الفعل في مصدره، فالاسم adaptation بيرجع للفعل adapt."}, {"type": "write", "n": 6, "sec": "صحّح الصيغة", "page": "ص 289", "stem": "This region was once famous for its ......... (fertility) farmland.", "ans": "fertile", "why": "farmland اسم، ومحتاج صفة قبله، والصفة من fertility هي fertile."}, {"type": "write", "n": 7, "sec": "صحّح الصيغة", "page": "ص 289", "stem": "Rising CO2 levels continue to ......... (acidification) the world's oceans.", "ans": "acidify", "why": "بعد to بنحتاج فعل، والفعل من acidification هو acidify = يخلي المية أكثر حمضية."}, {"type": "write", "n": 8, "sec": "صحّح الصيغة", "page": "ص 289", "stem": "Ocean ......... (acidify) is one of the biggest threats to marine life.", "ans": "acidification", "why": "Ocean + فاعل للجملة، فالمطلوب اسم، والاسم من acidify هو acidification."}, {"type": "write", "n": 9, "sec": "صحّح الصيغة", "page": "ص 289", "stem": "Without urgent action, several species could face ......... (extinct) within decades.", "ans": "extinction", "why": "بعد face بنحتاج اسم، والاسم من الصفة extinct هو extinction = الانقراض."}, {"type": "write", "n": 10, "sec": "صحّح الصيغة", "page": "ص 289", "stem": "Wildfires and floods are now considered ......... (disaster) events that cause billions in damage each year.", "ans": "disastrous", "why": "قبل الاسم events محتاجين صفة، والصفة من disaster هي disastrous = كارثي."}];
+const LETTERS = ['A','B','C','D'];
+let idx = 0, score = 0, answered = false, wrongList = [], startTime = 0;
+const app = document.getElementById('app');
+
+function updateHeader(){
+  const total = QUESTIONS.length;
+  document.getElementById('pProg').textContent = "سؤال " + Math.min(idx+1,total) + " من " + total;
+  document.getElementById('pScore').textContent = "صح: " + score;
+  document.getElementById('pBar').style.width = ((idx)/total*100).toFixed(1) + "%";
+}
+function start(){
+  idx = 0; score = 0; wrongList = []; startTime = Date.now();
+  renderQuestion();
+}
+function renderQuestion(){
+  answered = false;
+  const q = QUESTIONS[idx];
+  updateHeader();
+  let html = '<div class="card">';
+  html += '<div class="chips"><span class="chip gold">' + q.sec + '</span><span class="chip">' + q.page + '</span>';
+  if(q.type === 'write') html += '<span class="chip">بند ' + q.n + '</span>';
+  html += '</div>';
+  html += '<div class="stem" id="stem">' + q.stem + '</div>';
+  if(q.type === 'mcq'){
+    html += '<div class="opts" id="opts">';
+    q.opts.forEach((o,i)=>{
+      html += '<button class="opt" data-i="' + i + '"><span class="badge">' + LETTERS[i] + '</span><span class="txt">' + o + '</span></button>';
+    });
+    html += '</div>';
+  }else{
+    html += '<div class="wrow"><input id="winput" class="inp" type="text" dir="ltr" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Write the correct form"><button id="wbtn" class="check">صحّح</button></div>';
+  }
+  html += '<div class="fb" id="fb"></div>';
+  html += '<button class="next" id="next">السؤال اللي بعده ←</button>';
+  html += '</div>';
+  app.innerHTML = html;
+  if(q.type === 'mcq'){
+    document.querySelectorAll('#opts .opt').forEach(btn=>{
+      btn.addEventListener('click', ()=>chooseMcq(parseInt(btn.dataset.i,10)));
+    });
+  }else{
+    const inp = document.getElementById('winput');
+    const btn = document.getElementById('wbtn');
+    btn.addEventListener('click', checkWrite);
+    inp.addEventListener('keydown', (e)=>{ if(e.key === 'Enter'){ e.preventDefault(); checkWrite(); } });
+    setTimeout(()=>{ try{ inp.focus(); }catch(e){} }, 120);
+  }
+  document.getElementById('next').addEventListener('click', nextQuestion);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function norm(s){
+  return String(s).toLowerCase().trim().replace(/[.,!?;:"'‘’“”]/g,'').replace(/\s+/g,' ');
+}
+function revealNext(){
+  const btn = document.getElementById('next');
+  btn.classList.add('show');
+  btn.textContent = (idx === QUESTIONS.length-1) ? 'شوفي النتيجة 🎉' : 'السؤال اللي بعده ←';
+}
+function chooseMcq(i){
+  if(answered) return;
+  answered = true;
+  const q = QUESTIONS[idx];
+  const correct = (i === q.ans);
+  if(correct) score++; else wrongList.push({q:q, chosen:q.opts[i]});
+  document.querySelectorAll('#opts .opt').forEach((b,k)=>{
+    b.disabled = true;
+    if(k === q.ans) b.classList.add('correct');
+    else if(k === i) b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+  const fb = document.getElementById('fb');
+  fb.className = 'fb show ' + (correct ? 'ok' : 'no');
+  let inner = '';
+  if(correct){
+    inner += '<div class="head">✔ صح عليك</div>';
+    inner += '<div class="row">' + (q.why || '') + '</div>';
+  }else{
+    inner += '<div class="head">✕ مش صح</div>';
+    inner += '<div class="row"><span class="lab">إجابتك: </span><span class="en">' + q.opts[i] + '</span></div>';
+    inner += '<div class="row"><span class="lab">الإجابة الصح: </span><span class="ansval"><span class="en">' + LETTERS[q.ans] + ') ' + q.opts[q.ans] + '</span></span></div>';
+    if(q.why) inner += '<div class="row"><span class="lab">ليه؟ </span>' + q.why + '</div>';
+  }
+  fb.innerHTML = inner;
+  revealNext();
+  updateHeader();
+}
+function checkWrite(){
+  if(answered) return;
+  const q = QUESTIONS[idx];
+  const inp = document.getElementById('winput');
+  const val = inp.value;
+  if(!val.trim()){ inp.focus(); return; }
+  answered = true;
+  const correct = (norm(val) === norm(q.ans));
+  if(correct) score++; else wrongList.push({q:q, chosen:val.trim()});
+  inp.disabled = true;
+  inp.style.borderColor = correct ? '#7fd3a8' : '#f0a9b1';
+  document.getElementById('wbtn').disabled = true;
+  const fb = document.getElementById('fb');
+  fb.className = 'fb show ' + (correct ? 'ok' : 'no');
+  let inner = '';
+  if(correct){
+    inner += '<div class="head">✔ صح عليك</div>';
+    inner += '<div class="row"><span class="lab">الإجابة: </span><span class="ansval"><span class="en">' + q.ans + '</span></span></div>';
+    inner += '<div class="row">' + (q.why || '') + '</div>';
+  }else{
+    inner += '<div class="head">✕ مش صح</div>';
+    inner += '<div class="row"><span class="lab">إجابتك: </span><span class="en">' + val.trim() + '</span></div>';
+    inner += '<div class="row"><span class="lab">الإجابة الصح: </span><span class="ansval"><span class="en">' + q.ans + '</span></span></div>';
+    if(q.why) inner += '<div class="row"><span class="lab">ليه؟ </span>' + q.why + '</div>';
+  }
+  fb.innerHTML = inner;
+  revealNext();
+  updateHeader();
+}
+function nextQuestion(){
+  idx++;
+  if(idx >= QUESTIONS.length) showResult();
+  else renderQuestion();
+}
+function showResult(){
+  const total = QUESTIONS.length;
+  const pct = Math.round(score/total*100);
+  document.getElementById('pProg').textContent = 'سؤال ' + total + ' من ' + total;
+  document.getElementById('pBar').style.width = '100%';
+  const mins = Math.max(1, Math.round((Date.now()-startTime)/60000));
+  let msg, sub;
+  if(pct >= 90){ msg = 'ما شاء الله! ده مستوى ممتاز 💚'; sub = 'حلّيت معظم الأسئلة صح. خدها كده وروح للامتحان واثق.'; }
+  else if(pct >= 75){ msg = 'شغل حلو جدًا 👏'; sub = 'فاضل شوية حاجات صغيرة، راجع الأسئلة اللي تحت وهتبقى جاهز.'; }
+  else if(pct >= 50){ msg = 'كويس، وده بداية طيبة 🌱'; sub = 'راجع الأخطاء بهدوء وجرّب تاني — كل محاولة بتفرق.'; }
+  else { msg = 'متقلقش، ده تدريب مش امتحان 🤍'; sub = 'شوف الشرح تحت، وبعدها جرّب تاني. التحسن بييجي مع التكرار.'; }
+  let html = '<div class="card result">';
+  html += '<div class="score" style="--p:' + pct + '"><div class="val">' + pct + '%</div><div class="sub">النتيجة</div></div>';
+  html += '<div class="msg">' + msg + '</div>';
+  html += '<div class="msub">' + sub + '</div>';
+  html += '<div class="stats">';
+  html += '<div class="stat"><b>' + score + '</b><span>إجابة صح</span></div>';
+  html += '<div class="stat"><b>' + (total-score) + '</b><span>إجابة غلط</span></div>';
+  html += '<div class="stat"><b>' + total + '</b><span>عدد الأسئلة</span></div>';
+  html += '<div class="stat"><b>' + mins + '</b><span>دقيقة</span></div>';
+  html += '</div>';
+  if(wrongList.length){
+    html += '<div class="review"><h3>الأسئلة اللي محتاجة مراجعة (' + wrongList.length + ')</h3>';
+    wrongList.forEach(function(it){
+      const q = it.q;
+      html += '<div class="rq">';
+      html += '<div class="q">' + q.stem + '</div>';
+      if(q.type === 'mcq'){
+        html += '<div class="a">الصح: <span class="en">' + LETTERS[q.ans] + ') ' + q.opts[q.ans] + '</span></div>';
+      }else{
+        html += '<div class="a">الصح: <span class="en">' + q.ans + '</span></div>';
+      }
+      html += '<div class="w">اللي اخترته: <span class="en">' + it.chosen + '</span></div>';
+      if(q.why) html += '<div class="w">' + q.why + '</div>';
+      html += '</div>';
+    });
+    html += '</div>';
+  }
+  html += '<button class="restart" id="restart">إعادة الاختبار من الأول</button>';
+  html += '</div>';
+  app.innerHTML = html;
+  document.getElementById('restart').addEventListener('click', start);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.addEventListener('DOMContentLoaded', function(){ start(); });
+</script>
+</body>
+</html>
