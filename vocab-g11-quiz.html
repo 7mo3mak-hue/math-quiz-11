@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f6f4ef">
+<title>كلمات الإنجليزي — الحادي عشر — الترم الأول</title>
+<style>
+  :root{
+    --paper:#f6f4ef; --card:#ffffff; --ink:#17211f; --muted:#6d7873;
+    --line:#e3ded3; --accent:#0f5f56; --accent-soft:#e7f1ef;
+    --ok:#17795e; --ok-bg:#e6f5ee; --ok-line:#8fcdb6;
+    --no:#b03a30; --no-bg:#fdeceb; --no-line:#e6a9a3;
+    --shadow:0 1px 2px rgba(23,33,31,.06),0 8px 24px rgba(23,33,31,.06);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#12100e; --card:#1c1a17; --ink:#f2efe9; --muted:#a09a90;
+      --line:#322e28; --accent:#5fc2b0; --accent-soft:#1b2b28;
+      --ok:#5fc2a0; --ok-bg:#16291f; --ok-line:#2f6a52;
+      --no:#f09086; --no-bg:#2c1917; --no-line:#7a3b35;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px; line-height:1.5;
+    -webkit-text-size-adjust:100%;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .wrap{max-width:620px;margin:0 auto;padding:18px 16px 40px}
+  .hidden{display:none !important}
+
+  h1{font-size:26px;line-height:1.25;margin:0 0 6px;letter-spacing:-.2px}
+  .sub{margin:0;color:var(--muted);font-size:15px}
+  .brand{display:flex;align-items:center;gap:10px;margin:6px 0 18px}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:0 0 14px}
+  .label{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.2px;margin:0 0 10px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+    font:inherit;font-size:15px;padding:9px 14px;border-radius:999px;cursor:pointer;
+    touch-action:manipulation;transition:background .12s,border-color .12s,color .12s;
+  }
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  @media (prefers-color-scheme: dark){.chip[aria-pressed="true"]{color:#0d1513}}
+
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg .chip[data-dir="both"]{grid-column:1 / -1}
+  .seg .chip{width:100%;text-align:center;border-radius:14px;padding:12px 6px;font-size:15px}
+
+  .primary{
+    appearance:none;width:100%;border:0;background:var(--accent);color:#fff;font:inherit;
+    font-size:18px;font-weight:700;padding:16px;border-radius:16px;cursor:pointer;
+    touch-action:manipulation;margin-top:4px;
+  }
+  @media (prefers-color-scheme: dark){.primary{color:#0d1513}}
+  .primary:active{opacity:.9}
+  .ghost{
+    appearance:none;width:100%;border:1.5px solid var(--line);background:transparent;color:var(--ink);
+    font:inherit;font-size:16px;font-weight:600;padding:14px;border-radius:16px;cursor:pointer;margin-top:10px;
+  }
+  .count{margin:10px 0 0;text-align:center;color:var(--muted);font-size:14px}
+
+  /* quiz */
+  .topbar{
+    position:sticky;top:0;z-index:5;background:var(--paper);
+    padding:10px 0 8px;margin:0 0 6px;
+  }
+  .toprow{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .iconbtn{
+    appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    width:38px;height:38px;border-radius:12px;font-size:18px;line-height:1;cursor:pointer;flex:none;
+  }
+  .pill{
+    font-size:14px;font-weight:700;padding:6px 11px;border-radius:999px;
+    background:var(--card);border:1px solid var(--line);white-space:nowrap;
+  }
+  .pill.score{color:var(--ok)}
+  .spacer{flex:1}
+  .bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
+
+  .meta{font-size:13px;color:var(--muted);margin:16px 0 6px;font-weight:600}
+  .prompt{font-size:14px;color:var(--muted);margin:0 0 12px}
+  .qtext{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:26px 18px;text-align:center;margin:0 0 16px;
+  }
+  .qtext .word{font-size:31px;font-weight:800;letter-spacing:-.3px;line-height:1.25}
+  .qtext .word.en{direction:ltr;unicode-bidi:isolate}
+  .qtext .word.ar{font-size:26px;font-weight:700;line-height:1.5}
+  .pos{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px;direction:ltr}
+
+  .opts{display:grid;gap:10px;margin:0 0 14px}
+  .opt{
+    appearance:none;display:flex;align-items:center;gap:12px;width:100%;text-align:right;
+    background:var(--card);border:1.5px solid var(--line);border-radius:16px;
+    font:inherit;font-size:17px;color:var(--ink);padding:15px 16px;cursor:pointer;
+    min-height:58px;touch-action:manipulation;line-height:1.4;
+  }
+  .opt .mark{
+    width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:none;color:var(--muted);
+  }
+  .opt .txt{flex:1}
+  .opt .txt.en{direction:ltr;unicode-bidi:isolate;text-align:right}
+  .opt[data-state="ok"]{border-color:var(--ok-line);background:var(--ok-bg);color:var(--ok);font-weight:700}
+  .opt[data-state="ok"] .mark{border-color:var(--ok);background:var(--ok);color:#fff}
+  .opt[data-state="no"]{border-color:var(--no-line);background:var(--no-bg);color:var(--no);font-weight:700}
+  .opt[data-state="no"] .mark{border-color:var(--no);background:var(--no);color:#fff}
+  .opt[disabled]{cursor:default}
+
+  .fb{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:0 0 14px}
+  .fb .verdict{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;margin:0 0 10px}
+  .fb .verdict.ok{color:var(--ok)}
+  .fb .verdict.no{color:var(--no)}
+  .fb .entry{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0 0 6px;direction:ltr;justify-content:flex-end}
+  .fb .entry .w{font-size:20px;font-weight:800;direction:ltr;unicode-bidi:isolate}
+  .fb .entry .p{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:999px;direction:ltr}
+  .fb .meaning{font-size:19px;font-weight:700;margin:2px 0 8px}
+  .fb .where{font-size:13px;color:var(--muted)}
+
+  /* done */
+  .big{font-size:52px;font-weight:800;letter-spacing:-1px;text-align:center;margin:6px 0 0;line-height:1}
+  .big small{font-size:22px;font-weight:700;color:var(--muted)}
+  .center{text-align:center}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0 0}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+  .stat b{display:block;font-size:19px}
+  .stat span{font-size:12px;color:var(--muted)}
+  .miss{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .miss:last-child{border-bottom:0}
+  .miss .num{color:var(--muted);font-size:13px;font-weight:700;padding-top:3px;flex:none}
+  .miss .body{flex:1}
+  .miss .w{font-weight:800;direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .miss .m{font-weight:700}
+  .miss .you{font-size:13px;color:var(--no);margin-top:2px}
+  .foot{text-align:center;color:var(--muted);font-size:12px;margin:22px 0 0;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <section id="start">
+    <div class="brand"><span class="dot"></span><span class="sub">Grade 11 · 1st Term</span></div>
+    <h1>كلمات الإنجليزي — الترم الأول</h1>
+    <p class="sub">إعداد: مس مادلين نبيل · <span id="totalWords">185</span> كلمة · 6 وحدات</p>
+
+    <div class="panel" style="margin-top:18px">
+      <p class="label">اختار الوحدات</p>
+      <div class="chips" id="unitChips"></div>
+    </div>
+
+    <div class="panel">
+      <p class="label">الامتحان إنجليزي ولا عربي؟</p>
+      <div class="seg" id="dirChips">
+        <button class="chip" type="button" data-dir="en-ar" aria-pressed="true"><span dir="ltr">إنجليزي → عربي</span></button>
+        <button class="chip" type="button" data-dir="ar-en" aria-pressed="false"><span dir="ltr">عربي → إنجليزي</span></button>
+        <button class="chip" type="button" data-dir="both" aria-pressed="false">الاتنين</button>
+      </div>
+    </div>
+
+    <button class="primary" id="startBtn" type="button">ابدأ</button>
+    <button class="ghost hidden" id="resumeBtn" type="button">كمّل من حيث وقفت</button>
+    <p class="count" id="countLine"></p>
+    <p class="foot">الكلمات ومعانيها زي ما هي في ملف مس مادلين بالحرف.<br>الترتيب زي الكتاب، والتصحيح بيظهر على طول أول ما تختار.</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <div class="toprow">
+        <button class="iconbtn" id="exitBtn" type="button" aria-label="خروج">×</button>
+        <span class="pill" id="progPill" dir="ltr">1 / 1</span>
+        <span class="spacer"></span>
+        <span class="pill score" id="scorePill" dir="ltr">0 ✓</span>
+        <span class="pill" id="timePill" dir="ltr">0:00</span>
+      </div>
+      <div class="bar"><i id="progBar"></i></div>
+    </div>
+
+    <p class="meta" id="qMeta"></p>
+    <p class="prompt" id="qPrompt"></p>
+    <div class="qtext"><div class="word" id="qWord"></div><div id="qPosWrap"></div></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb hidden" id="fb">
+      <p class="verdict" id="verdict"></p>
+      <div class="entry"><span class="w" id="fbWord"></span><span class="p" id="fbPos"></span></div>
+      <p class="meaning" id="fbMean"></p>
+      <p class="where" id="fbWhere"></p>
+    </div>
+    <button class="primary hidden" id="nextBtn" type="button">التالي</button>
+  </section>
+
+  <!-- DONE -->
+  <section id="done" class="hidden">
+    <p class="big" id="donePct">0<small>%</small></p>
+    <p class="center sub" id="doneLine" style="margin-top:8px"></p>
+    <div class="stats">
+      <div class="stat"><b id="stCorrect">0</b><span>صح</span></div>
+      <div class="stat"><b id="stWrong">0</b><span>غلط</span></div>
+      <div class="stat"><b id="stAvg">0s</b><span>متوسط السؤال</span></div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <p class="label" id="missLabel">الأخطاء</p>
+      <div id="missList"></div>
+    </div>
+    <button class="primary" id="againBtn" type="button">حاول تاني</button>
+    <button class="ghost" id="reviewBtn" type="button">راجع الأخطاء بس</button>
+    <button class="ghost" id="homeBtn" type="button">تغيير الإعدادات</button>
+  </section>
+
+</div>
+
+<script>
+const DATA = [{"w":"canopy","p":"n","m":"مظلة - غطاء مزخرف","u":"الوحدة الأولى","l":"الدرس 1 و2"},{"w":"dazzling","p":"adj","m":"مبهج - مبهر","u":"الوحدة الأولى","l":"الدرس 1 و2"},{"w":"discipline","p":"n","m":"مادة دراسية","u":"الوحدة الأولى","l":"الدرس 1 و2"},{"w":"extravaganza","p":"n","m":"عرض استثنائي","u":"الوحدة الأولى","l":"الدرس 1 و2"},{"w":"gather","p":"v","m":"يجتمع","u":"الوحدة الأولى","l":"الدرس 1 و2"},{"w":"launch","p":"v","m":"ينطلق - يبدأ","u":"الوحدة الأولى","l":"الدرس 1 و2"},{"w":"multitude","p":"n","m":"عديد - عدد كبير","u":"الوحدة الأولى","l":"الدرس 1 و2"},{"w":"nurture","p":"v","m":"يرعي","u":"الوحدة الأولى","l":"الدرس 1 و2"},{"w":"patriotic","p":"adj","m":"وطني","u":"الوحدة الأولى","l":"الدرس 1 و2"},{"w":"stream","p":"n","m":"تدفق - سيل","u":"الوحدة الأولى","l":"الدرس 1 و2"},{"w":"unrivalled","p":"adj","m":"ليس له مثيل","u":"الوحدة الأولى","l":"الدرس 1 و2"},{"w":"bagpipes","p":"n","m":"مزمار القرية (آلة إسكتلندية)","u":"الوحدة الأولى","l":"الدرس 4 و5"},{"w":"carnival","p":"n","m":"كرنفال","u":"الوحدة الأولى","l":"الدرس 4 و5"},{"w":"celebratory","p":"adj","m":"احتفالي","u":"الوحدة الأولى","l":"الدرس 4 و5"},{"w":"display","p":"n","m":"العرض","u":"الوحدة الأولى","l":"الدرس 4 و5"},{"w":"festivity","p":"n","m":"احتفال","u":"الوحدة الأولى","l":"الدرس 4 و5"},{"w":"hire","p":"v","m":"يؤجر","u":"الوحدة الأولى","l":"الدرس 4 و5"},{"w":"preoccupied","p":"adj","m":"مشغول البال","u":"الوحدة الأولى","l":"الدرس 4 و5"},{"w":"take part in","p":"ph.v","m":"يشارك","u":"الوحدة الأولى","l":"الدرس 4 و5"},{"w":"bubbly","p":"adj","m":"نشيط - حيوي","u":"الوحدة الأولى","l":"الدرس 7 و8"},{"w":"chain","p":"n","m":"سلسلة - مجموعة من","u":"الوحدة الأولى","l":"الدرس 7 و8"},{"w":"commemorate","p":"v","m":"يحيي ذكري","u":"الوحدة الأولى","l":"الدرس 7 و8"},{"w":"embark","p":"v","m":"يركب","u":"الوحدة الأولى","l":"الدرس 7 و8"},{"w":"exuberant","p":"adj","m":"نشيط","u":"الوحدة الأولى","l":"الدرس 7 و8"},{"w":"fanciful","p":"adj","m":"خيالي","u":"الوحدة الأولى","l":"الدرس 7 و8"},{"w":"intricate","p":"adj","m":"معقد","u":"الوحدة الأولى","l":"الدرس 7 و8"},{"w":"unison","p":"n","m":"انسجام - تناغم","u":"الوحدة الأولى","l":"الدرس 7 و8"},{"w":"weaving","p":"n","m":"نسيج","u":"الوحدة الأولى","l":"الدرس 7 و8"},{"w":"close-knit","p":"adj","m":"متقارب - قريب","u":"الوحدة الثانية","l":"الدرس 1 و2"},{"w":"eldest","p":"adj","m":"الأكبر سنًا","u":"الوحدة الثانية","l":"الدرس 1 و2"},{"w":"formal","p":"adj","m":"رسمي","u":"الوحدة الثانية","l":"الدرس 1 و2"},{"w":"get-together","p":"n","m":"جمعة - لقاء","u":"الوحدة الثانية","l":"الدرس 1 و2"},{"w":"hold","p":"v","m":"يقيم","u":"الوحدة الثانية","l":"الدرس 1 و2"},{"w":"milestone","p":"n","m":"الحدث الرئيسي","u":"الوحدة الثانية","l":"الدرس 1 و2"},{"w":"swap","p":"v","m":"يتبادل","u":"الوحدة الثانية","l":"الدرس 1 و2"},{"w":"touching","p":"adj","m":"مؤثر","u":"الوحدة الثانية","l":"الدرس 1 و2"},{"w":"breathing space","p":"n","m":"فترة راحة","u":"الوحدة الثانية","l":"الدرس 4 و5"},{"w":"clan","p":"n","m":"عشيرة - قبيلة","u":"الوحدة الثانية","l":"الدرس 4 و5"},{"w":"desert","p":"v","m":"يهجر","u":"الوحدة الثانية","l":"الدرس 4 و5"},{"w":"interior","p":"n","m":"الجزء الداخلي","u":"الوحدة الثانية","l":"الدرس 4 و5"},{"w":"well-deserved","p":"adj","m":"يكسب جيدًا - يستحق عن جدارة","u":"الوحدة الثانية","l":"الدرس 4 و5"},{"w":"wind up","p":"Ph.V","m":"يمأل ساعة أو جهاز عن طريق مفتاح مثبت فيه","u":"الوحدة الثانية","l":"الدرس 4 و5"},{"w":"aborigine","p":"n","m":"السكان الأصليون لاستراليا","u":"الوحدة الثانية","l":"الدرس 7 و8"},{"w":"boomerang","p":"n","m":"سلاح للصيد","u":"الوحدة الثانية","l":"الدرس 7 و8"},{"w":"for good","p":"phrase","m":"للأبد - نهائيا","u":"الوحدة الثانية","l":"الدرس 7 و8"},{"w":"nomad","p":"n","m":"البدو","u":"الوحدة الثانية","l":"الدرس 7 و8"},{"w":"originally","p":"adv","m":"أصلاً - في الأصل","u":"الوحدة الثانية","l":"الدرس 7 و8"},{"w":"reminisce","p":"v","m":"يتذكر","u":"الوحدة الثانية","l":"الدرس 7 و8"},{"w":"roundabout","p":"n","m":"دوار","u":"الوحدة الثانية","l":"الدرس 7 و8"},{"w":"traditionally","p":"adv","m":"بشكل تقليدي","u":"الوحدة الثانية","l":"الدرس 7 و8"},{"w":"cardamom","p":"n","m":"الهيل","u":"الوحدة الثالثة","l":"الدرس 1 و2"},{"w":"cordially","p":"adv","m":"بود - بحب","u":"الوحدة الثالثة","l":"الدرس 1 و2"},{"w":"decaffeinated","p":"adj","m":"خالي من الكافيين","u":"الوحدة الثالثة","l":"الدرس 1 و2"},{"w":"distinctive","p":"adj","m":"مميز","u":"الوحدة الثالثة","l":"الدرس 1 و2"},{"w":"espresso","p":"n","m":"قهوة مركزة","u":"الوحدة الثالثة","l":"الدرس 1 و2"},{"w":"fragrance","p":"n","m":"رائحته عطر","u":"الوحدة الثالثة","l":"الدرس 1 و2"},{"w":"hospitality","p":"n","m":"كرم ضيافة","u":"الوحدة الثالثة","l":"الدرس 1 و2"},{"w":"immediate","p":"adj","m":"فوري","u":"الوحدة الثالثة","l":"الدرس 1 و2"},{"w":"import","p":"v","m":"يستورد","u":"الوحدة الثالثة","l":"الدرس 1 و2"},{"w":"instant","p":"adj","m":"فوري","u":"الوحدة الثالثة","l":"الدرس 1 و2"},{"w":"log on","p":"ph.v","m":"يسجل الدخول لموقع","u":"الوحدة الثالثة","l":"الدرس 1 و2"},{"w":"pill","p":"n","m":"حبة دواء","u":"الوحدة الثالثة","l":"الدرس 1 و2"},{"w":"quarrel","p":"n","m":"مشاجرة","u":"الوحدة الثالثة","l":"الدرس 1 و2"},{"w":"refill","p":"v","m":"يعيد ملئ","u":"الوحدة الثالثة","l":"الدرس 1 و2"},{"w":"socialise","p":"v","m":"يجتمع بالناس","u":"الوحدة الثالثة","l":"الدرس 1 و2"},{"w":"autograph","p":"n","m":"التوقيع من المشاهير","u":"الوحدة الثالثة","l":"الدرس 4 و5"},{"w":"converse","p":"v","m":"يشترك في محادثة","u":"الوحدة الثالثة","l":"الدرس 4 و5"},{"w":"in charge of","p":"exp","m":"المسؤول عن","u":"الوحدة الثالثة","l":"الدرس 4 و5"},{"w":"irritated","p":"adj","m":"متضايق","u":"الوحدة الثالثة","l":"الدرس 4 و5"},{"w":"lonesome","p":"adj","m":"وحيد","u":"الوحدة الثالثة","l":"الدرس 4 و5"},{"w":"plaza","p":"n","m":"ساحة - فناء","u":"الوحدة الثالثة","l":"الدرس 4 و5"},{"w":"sickly","p":"adj","m":"مريض","u":"الوحدة الثالثة","l":"الدرس 4 و5"},{"w":"stadium","p":"n","m":"استاد - ملعب","u":"الوحدة الثالثة","l":"الدرس 4 و5"},{"w":"teapot","p":"n","m":"إبريق الشاي","u":"الوحدة الثالثة","l":"الدرس 4 و5"},{"w":"weary","p":"adj","m":"مرهق - متعب","u":"الوحدة الثالثة","l":"الدرس 4 و5"},{"w":"beverage","p":"n","m":"مشروب","u":"الوحدة الثالثة","l":"الدرس 7 و8"},{"w":"catch-up","p":"n","m":"مقابلة - لقاء","u":"الوحدة الثالثة","l":"الدرس 7 و8"},{"w":"make it","p":"ph.v","m":"يحضر","u":"الوحدة الثالثة","l":"الدرس 7 و8"},{"w":"meet up","p":"ph.v","m":"يقابل","u":"الوحدة الثالثة","l":"الدرس 7 و8"},{"w":"reschedule","p":"v","m":"يعيد ترتيب الجدول","u":"الوحدة الثالثة","l":"الدرس 7 و8"},{"w":"sales","p":"n","m":"تخفيضات","u":"الوحدة الثالثة","l":"الدرس 7 و8"},{"w":"window shopping","p":"n","m":"التنقل بين المحلات بدون شراء","u":"الوحدة الثالثة","l":"الدرس 7 و8"},{"w":"adjustment","p":"n","m":"تعديل","u":"الوحدة الرابعة","l":"الدرس 1 و2"},{"w":"assumption","p":"n","m":"افتراض","u":"الوحدة الرابعة","l":"الدرس 1 و2"},{"w":"block out","p":"ph.v","m":"يسد - يحجب الرؤية","u":"الوحدة الرابعة","l":"الدرس 1 و2"},{"w":"capacity","p":"n","m":"قدرة - مقدرة","u":"الوحدة الرابعة","l":"الدرس 1 و2"},{"w":"defensiveness","p":"n","m":"دفاع","u":"الوحدة الرابعة","l":"الدرس 1 و2"},{"w":"distraction","p":"n","m":"تشتيت","u":"الوحدة الرابعة","l":"الدرس 1 و2"},{"w":"empathy","p":"n","m":"تعاطف","u":"الوحدة الرابعة","l":"الدرس 1 و2"},{"w":"enhance","p":"v","m":"يقوي - يعزز","u":"الوحدة الرابعة","l":"الدرس 1 و2"},{"w":"interlocutor","p":"n","m":"مشترك في محادثة","u":"الوحدة الرابعة","l":"الدرس 1 و2"},{"w":"non-verbal","p":"adj","m":"لا شفهي - بدون كلام","u":"الوحدة الرابعة","l":"الدرس 1 و2"},{"w":"accountant","p":"n","m":"محاسب","u":"الوحدة الرابعة","l":"الدرس 4 و5"},{"w":"annual","p":"adj","m":"سنوي","u":"الوحدة الرابعة","l":"الدرس 4 و5"},{"w":"continent","p":"n","m":"قارة","u":"الوحدة الرابعة","l":"الدرس 4 و5"},{"w":"courteous","p":"adj","m":"مؤدب","u":"الوحدة الرابعة","l":"الدرس 4 و5"},{"w":"deem","p":"v","m":"يحكم علي - يعتبر","u":"الوحدة الرابعة","l":"الدرس 4 و5"},{"w":"demand","p":"n","m":"طلب","u":"الوحدة الرابعة","l":"الدرس 4 و5"},{"w":"diva","p":"n","m":"مغنية الأوبرا المشهورة","u":"الوحدة الرابعة","l":"الدرس 4 و5"},{"w":"flattering","p":"adj","m":"مدح زائد","u":"الوحدة الرابعة","l":"الدرس 4 و5"},{"w":"harshly","p":"adv","m":"بقسوة","u":"الوحدة الرابعة","l":"الدرس 4 و5"},{"w":"insult","p":"n","m":"إهانة","u":"الوحدة الرابعة","l":"الدرس 4 و5"},{"w":"meticulously","p":"adv","m":"بدقة","u":"الوحدة الرابعة","l":"الدرس 4 و5"},{"w":"mountain range","p":"n","m":"سلاسل جبلية","u":"الوحدة الرابعة","l":"الدرس 4 و5"},{"w":"owe","p":"v","m":"يدين لشخص ما","u":"الوحدة الرابعة","l":"الدرس 4 و5"},{"w":"pane","p":"n","m":"لوح زجاج","u":"الوحدة الرابعة","l":"الدرس 4 و5"},{"w":"attestation","p":"n","m":"تصديق علي اوراق","u":"الوحدة الرابعة","l":"الدرس 7 و8"},{"w":"cardiac","p":"adj","m":"خاص بالقلب","u":"الوحدة الرابعة","l":"الدرس 7 و8"},{"w":"doctorate","p":"n","m":"دكتوراه","u":"الوحدة الرابعة","l":"الدرس 7 و8"},{"w":"enclose","p":"v","m":"يرفق بـ","u":"الوحدة الرابعة","l":"الدرس 7 و8"},{"w":"extensive","p":"adj","m":"مكثف - شامل","u":"الوحدة الرابعة","l":"الدرس 7 و8"},{"w":"in advance","p":"phrase","m":"مقدمًا - مسبقا","u":"الوحدة الرابعة","l":"الدرس 7 و8"},{"w":"reference","p":"n","m":"مرجع","u":"الوحدة الرابعة","l":"الدرس 7 و8"},{"w":"ameliorated","p":"adj","m":"مّعدل - محسن","u":"الوحدة الخامسة","l":"الدرس 1 و2"},{"w":"BCE","p":"abbr","m":"فترة قبل الميلاد","u":"الوحدة الخامسة","l":"الدرس 1 و2"},{"w":"character","p":"n","m":"حرف - رمز","u":"الوحدة الخامسة","l":"الدرس 1 و2"},{"w":"cuneiform","p":"n","m":"الكتابة المسمارية (نوع من أنواع الكتابة)","u":"الوحدة الخامسة","l":"الدرس 1 و2"},{"w":"empire","p":"n","m":"إمبراطورية","u":"الوحدة الخامسة","l":"الدرس 1 و2"},{"w":"financial","p":"adj","m":"مالي","u":"الوحدة الخامسة","l":"الدرس 1 و2"},{"w":"gradually","p":"adv","m":"تدريجيًا","u":"الوحدة الخامسة","l":"الدرس 1 و2"},{"w":"hieroglyphics","p":"n","m":"الهيروغليفية","u":"الوحدة الخامسة","l":"الدرس 1 و2"},{"w":"pictogram","p":"n","m":"البكتوجرام رموز لكلمات (لغة قديمة)","u":"الوحدة الخامسة","l":"الدرس 1 و2"},{"w":"inscribe","p":"v","m":"ينسخ - يحفر","u":"الوحدة الخامسة","l":"الدرس 1 و2"},{"w":"quotidian","p":"adj","m":"يومي","u":"الوحدة الخامسة","l":"الدرس 1 و2"},{"w":"reed","p":"n","m":"قصب - نبات كان يستخدم في الكتابة","u":"الوحدة الخامسة","l":"الدرس 1 و2"},{"w":"scribe","p":"n","m":"ناسخ - كاتب","u":"الوحدة الخامسة","l":"الدرس 1 و2"},{"w":"throughout","p":"prep","m":"من خلال","u":"الوحدة الخامسة","l":"الدرس 1 و2"},{"w":"practical","p":"adj","m":"عملي - تطبيقي","u":"الوحدة الخامسة","l":"الدرس 1 و2"},{"w":"precious","p":"adj","m":"ثمين - غالي","u":"الوحدة الخامسة","l":"الدرس 1 و2"},{"w":"acquire","p":"v","m":"يكسب","u":"الوحدة الخامسة","l":"الدرس 4 و5"},{"w":"amateur","p":"n","m":"هاوي - غير محترف","u":"الوحدة الخامسة","l":"الدرس 4 و5"},{"w":"ballpoint","p":"n","m":"قلم ذو كرة دائرية (القلم الجاف)","u":"الوحدة الخامسة","l":"الدرس 4 و5"},{"w":"call-in","p":"n","m":"اتصال - اتصال هاتفي خلال برنامج","u":"الوحدة الخامسة","l":"الدرس 4 و5"},{"w":"falloff","p":"n","m":"تناقص","u":"الوحدة الخامسة","l":"الدرس 4 و5"},{"w":"literacy","p":"n","m":"تعليم","u":"الوحدة الخامسة","l":"الدرس 4 و5"},{"w":"pride and joy","p":"exp","m":"مصدر فخر و سعادة","u":"الوحدة الخامسة","l":"الدرس 4 و5"},{"w":"publish","p":"v","m":"ينشر مقاله أو كتاب","u":"الوحدة الخامسة","l":"الدرس 4 و5"},{"w":"tryout","p":"n","m":"امتحان تجريبي","u":"الوحدة الخامسة","l":"الدرس 4 و5"},{"w":"writer's block","p":"n","m":"عدم قدرة الكاتب علي التفكير","u":"الوحدة الخامسة","l":"الدرس 4 و5"},{"w":"contribution","p":"n","m":"مساهمة","u":"الوحدة الخامسة","l":"الدرس 7 و8"},{"w":"dominate","p":"v","m":"يسيطر علي - يتحكم في","u":"الوحدة الخامسة","l":"الدرس 7 و8"},{"w":"economic","p":"adj","m":"اقتصادي","u":"الوحدة الخامسة","l":"الدرس 7 و8"},{"w":"honorary PhD","p":"n","m":"دكتوراه فخريه - شرفيه","u":"الوحدة الخامسة","l":"الدرس 7 و8"},{"w":"impact","p":"n","m":"اصطدام - تأثير","u":"الوحدة الخامسة","l":"الدرس 7 و8"},{"w":"mainly","p":"adv","m":"بشكل أساسي - خاصة","u":"الوحدة الخامسة","l":"الدرس 7 و8"},{"w":"wordsmith","p":"n","m":"ماهر في استخدام الكلمات","u":"الوحدة الخامسة","l":"الدرس 7 و8"},{"w":"agenda","p":"n","m":"جدول أعمال","u":"الوحدة السادسة","l":"الدرس 1 و2"},{"w":"a great deal of","p":"phr","m":"قدر كبير من","u":"الوحدة السادسة","l":"الدرس 1 و2"},{"w":"browse","p":"v","m":"يتصفح","u":"الوحدة السادسة","l":"الدرس 1 و2"},{"w":"calendar","p":"n","m":"رزنامة - تقويم","u":"الوحدة السادسة","l":"الدرس 1 و2"},{"w":"cell phone","p":"n","m":"هاتف خلوي","u":"الوحدة السادسة","l":"الدرس 1 و2"},{"w":"complement","p":"n","m":"تكملة","u":"الوحدة السادسة","l":"الدرس 1 و2"},{"w":"customise","p":"v","m":"يصنع حسب الطلب","u":"الوحدة السادسة","l":"الدرس 1 و2"},{"w":"dominant","p":"adj","m":"سائد - مسيطر","u":"الوحدة السادسة","l":"الدرس 1 و2"},{"w":"function","p":"v","m":"يعمل","u":"الوحدة السادسة","l":"الدرس 1 و2"},{"w":"lately","p":"adv","m":"مؤخرًا - حديثًا","u":"الوحدة السادسة","l":"الدرس 1 و2"},{"w":"miscellaneous","p":"adj","m":"عديد - متعدد - متنوع","u":"الوحدة السادسة","l":"الدرس 1 و2"},{"w":"necessity","p":"n","m":"ضرورة","u":"الوحدة السادسة","l":"الدرس 1 و2"},{"w":"notepad","p":"n","m":"مفكرة","u":"الوحدة السادسة","l":"الدرس 1 و2"},{"w":"rely on","p":"ph.v","m":"يعتمد علي","u":"الوحدة السادسة","l":"الدرس 1 و2"},{"w":"reminder","p":"n","m":"مذكّر","u":"الوحدة السادسة","l":"الدرس 1 و2"},{"w":"teleputer","p":"n","m":"جهاز موبايل مثل الكمبيوتر","u":"الوحدة السادسة","l":"الدرس 1 و2"},{"w":"tend","p":"v","m":"يميل","u":"الوحدة السادسة","l":"الدرس 1 و2"},{"w":"theme","p":"n","m":"موضوع","u":"الوحدة السادسة","l":"الدرس 1 و2"},{"w":"via","p":"prep","m":"من خلال","u":"الوحدة السادسة","l":"الدرس 1 و2"},{"w":"weblog","p":"n","m":"موقع إلكتروني لنشر مواضيع","u":"الوحدة السادسة","l":"الدرس 1 و2"},{"w":"bin","p":"v","m":"يلقي في القمامة","u":"الوحدة السادسة","l":"الدرس 3"},{"w":"disposable","p":"adj","m":"يُستخدم مرة واحدة","u":"الوحدة السادسة","l":"الدرس 3"},{"w":"pass on","p":"ph.v","m":"يمرر الأشياء للآخرين","u":"الوحدة السادسة","l":"الدرس 3"},{"w":"reclaim","p":"v","m":"يسترد - يسترجع","u":"الوحدة السادسة","l":"الدرس 3"},{"w":"sibling","p":"n","m":"أخ - أخت","u":"الوحدة السادسة","l":"الدرس 3"},{"w":"hike","p":"v","m":"يتمشى","u":"الوحدة السادسة","l":"الدرس 4 و5"},{"w":"mountainous","p":"adj","m":"جبلي","u":"الوحدة السادسة","l":"الدرس 4 و5"},{"w":"notify","p":"v","m":"يبلغ - يخبر","u":"الوحدة السادسة","l":"الدرس 4 و5"},{"w":"recognise","p":"v","m":"يتعرف علي","u":"الوحدة السادسة","l":"الدرس 4 و5"},{"w":"security","p":"n","m":"آمان","u":"الوحدة السادسة","l":"الدرس 4 و5"},{"w":"usher","p":"n","m":"مرشد في سينما","u":"الوحدة السادسة","l":"الدرس 4 و5"},{"w":"beforehand","p":"adv","m":"مسبقًا - مقدمًا","u":"الوحدة السادسة","l":"الدرس 7 و8"},{"w":"bookmark","p":"n","m":"علامة لتحديد موقع أو صفحة","u":"الوحدة السادسة","l":"الدرس 7 و8"},{"w":"don’t tell a soul","p":"Phr","m":"احفظ السر - الزم الكتمان","u":"الوحدة السادسة","l":"الدرس 7 و8"},{"w":"GPRS","p":"abbr","m":"نظام إرسال حزم المعلومات السلكيًا","u":"الوحدة السادسة","l":"الدرس 7 و8"},{"w":"modem","p":"n","m":"المودم (جهاز لتوصيل النت)","u":"الوحدة السادسة","l":"الدرس 7 و8"},{"w":"paste","p":"v","m":"يلصق","u":"الوحدة السادسة","l":"الدرس 7 و8"},{"w":"Phone book","p":"n","m":"دليل الهاتف","u":"الوحدة السادسة","l":"الدرس 7 و8"},{"w":"press","p":"v","m":"يضغط علي","u":"الوحدة السادسة","l":"الدرس 7 و8"}];
+const STORE = 'madleen-g11-vocab-quiz-v1';
+const UNIT_ORDER = ['الوحدة الأولى','الوحدة الثانية','الوحدة الثالثة','الوحدة الرابعة','الوحدة الخامسة','الوحدة السادسة'];
+const UNIT_SHORT = {'الوحدة الأولى':'الوحدة 1','الوحدة الثانية':'الوحدة 2','الوحدة الثالثة':'الوحدة 3','الوحدة الرابعة':'الوحدة 4','الوحدة الخامسة':'الوحدة 5','الوحدة السادسة':'الوحدة 6'};
+
+const $ = (id) => document.getElementById(id);
+const state = {
+  units: new Set(UNIT_ORDER),
+  dir: 'en-ar',
+  qs: [],
+  idx: 0,
+  answers: [],       // {opt: dataIndex, ok: bool}
+  elapsed: 0,
+  running: false,
+  tick: null,
+  lastStart: 0
+};
+
+/* ---------- helpers ---------- */
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function fmtTime(s){ s=Math.max(0,Math.floor(s)); const m=Math.floor(s/60); const r=s%60; return m+':'+String(r).padStart(2,'0'); }
+function show(el){ el.classList.remove('hidden'); }
+function hide(el){ el.classList.add('hidden'); }
+
+/* ---------- session building ---------- */
+function poolIndices(){
+  const out=[];
+  DATA.forEach((d,i)=>{ if(state.units.has(d.u)) out.push(i); });
+  return out;
+}
+function makeQuestions(onlyPairs){
+  const pool = poolIndices();
+  const all = DATA.map((_,i)=>i);
+  let pairs;
+  if(onlyPairs && onlyPairs.length){
+    pairs = onlyPairs.slice();
+  } else {
+    pairs = [];
+    for(const i of pool){
+      if(state.dir==='en-ar' || state.dir==='both') pairs.push({i:i, dir:'en-ar'});
+      if(state.dir==='ar-en' || state.dir==='both') pairs.push({i:i, dir:'ar-en'});
+    }
+  }
+  return pairs.map(p=>makeQ(p.i, p.dir, pool, all));
+}
+function textOf(i, dir){ return dir==='en-ar' ? DATA[i].m : DATA[i].w; }
+function makeQ(target, dir, pool, all){
+  const t = DATA[target];
+  const acceptable = (w) => {
+    if(dir==='en-ar') return w.m !== t.m;               // different Arabic text
+    return w.w !== t.w && w.m !== t.m;                   // different word AND different meaning
+  };
+  const seen = new Set([textOf(target,dir)]);
+  const pick = [];
+  const take = (list) => {
+    for(const i of list){
+      if(pick.length>=3) break;
+      const w = DATA[i];
+      if(i===target || !acceptable(w)) continue;
+      const txt = textOf(i,dir);
+      if(seen.has(txt)) continue;
+      seen.add(txt); pick.push(i);
+    }
+  };
+  // prefer same unit, then same lesson-ish, then whole book
+  const sameUnit = pool.filter(i=>DATA[i].u===t.u);
+  const sameLesson = sameUnit.filter(i=>DATA[i].l===t.l);
+  take(shuffle(sameLesson.slice()));
+  take(shuffle(sameUnit.slice()));
+  take(shuffle(all.slice()));
+  const opts = shuffle([target, ...pick]);
+  return { i: target, dir, opts };
+}
+function isCorrect(q, optIdx){
+  if(q.dir==='en-ar') return optIdx === q.i;
+  return DATA[optIdx].m === DATA[q.i].m;   // same meaning counts, e.g. immediate / instant
+}
+
+/* ---------- persistence ---------- */
+function save(){
+  try{
+    localStorage.setItem(STORE, JSON.stringify({
+      units:[...state.units], dir:state.dir, qs:state.qs, idx:state.idx,
+      answers:state.answers, elapsed:state.elapsed
+    }));
+  }catch(e){}
+}
+function loadSaved(){
+  try{
+    const raw = localStorage.getItem(STORE);
+    if(!raw) return null;
+    const s = JSON.parse(raw);
+    if(!s || !Array.isArray(s.qs) || !s.qs.length) return null;
+    if(s.idx >= s.qs.length) return null;
+    return s;
+  }catch(e){ return null; }
+}
+function clearSaved(){ try{ localStorage.removeItem(STORE); }catch(e){} }
+
+/* ---------- timer ---------- */
+function startTimer(){
+  if(state.running) return;
+  state.running = true; state.lastStart = Date.now();
+  state.tick = setInterval(()=>{ $('timePill').textContent = fmtTime(currentElapsed()); }, 250);
+}
+function currentElapsed(){
+  return state.elapsed + (state.running ? (Date.now()-state.lastStart)/1000 : 0);
+}
+function pauseTimer(){
+  if(!state.running) return;
+  state.elapsed += (Date.now()-state.lastStart)/1000;
+  state.running = false;
+  clearInterval(state.tick); state.tick = null;
+  $('timePill').textContent = fmtTime(state.elapsed);
+}
+document.addEventListener('visibilitychange', ()=>{
+  if(document.hidden){ pauseTimer(); save(); }
+});
+
+/* ---------- start screen ---------- */
+function buildUnitChips(){
+  const box = $('unitChips');
+  box.innerHTML = '';
+  UNIT_ORDER.forEach(u=>{
+    const b = document.createElement('button');
+    b.type='button'; b.className='chip'; b.dataset.unit=u;
+    b.textContent = UNIT_SHORT[u] + ' · ' + DATA.filter(d=>d.u===u).length;
+    b.setAttribute('aria-pressed','true');
+    b.onclick = ()=>{
+      if(state.units.has(u)){ if(state.units.size===1) return; state.units.delete(u); }
+      else state.units.add(u);
+      b.setAttribute('aria-pressed', state.units.has(u) ? 'true':'false');
+      updateCount();
+    };
+    box.appendChild(b);
+  });
+  const all = document.createElement('button');
+  all.type='button'; all.className='chip'; all.textContent='كل الوحدات';
+  all.onclick = ()=>{
+    state.units = new Set(UNIT_ORDER);
+    [...box.querySelectorAll('[data-unit]')].forEach(x=>x.setAttribute('aria-pressed','true'));
+    updateCount();
+  };
+  box.appendChild(all);
+}
+function updateCount(){
+  const n = poolIndices().length;
+  const per = state.dir==='both' ? 2 : 1;
+  const q = n*per;
+  $('countLine').textContent = q + ' سؤال — ' + n + ' كلمة';
+}
+function setDir(dir){
+  state.dir = dir;
+  [...$('dirChips').children].forEach(c=>c.setAttribute('aria-pressed', c.dataset.dir===dir ? 'true':'false'));
+  updateCount();
+}
+$('dirChips').addEventListener('click', e=>{
+  const b = e.target.closest('[data-dir]'); if(!b) return; setDir(b.dataset.dir);
+});
+
+/* ---------- quiz flow ---------- */
+function begin(newQs, saved){
+  state.qs = newQs;
+  state.idx = saved ? saved.idx : 0;
+  state.answers = saved ? saved.answers : [];
+  state.elapsed = saved ? saved.elapsed : 0;
+  state.running = false; state.lastStart = 0;
+  if(state.tick){ clearInterval(state.tick); state.tick=null; }
+  $('timePill').textContent = fmtTime(state.elapsed);
+  hide($('start')); hide($('done')); show($('quiz'));
+  window.scrollTo(0,0);
+  render();
+  save();
+}
+function render(){
+  const q = state.qs[state.idx];
+  if(!q){ finish(); return; }
+  const d = DATA[q.i];
+  const total = state.qs.length;
+  $('progPill').textContent = (state.idx+1) + ' / ' + total;
+  $('progBar').style.width = ((state.idx)/total*100) + '%';
+  const correct = state.answers.filter(a=>a.ok).length;
+  $('scorePill').textContent = correct + ' ✓';
+  $('qMeta').textContent = d.u + ' · ' + d.l;
+  $('qPrompt').textContent = q.dir==='en-ar' ? 'اختار المعنى العربي الصح' : 'اختار الكلمة الإنجليزية الصح';
+  const w = $('qWord');
+  if(q.dir==='en-ar'){ w.className='word en'; w.textContent = d.w; }
+  else { w.className='word ar'; w.textContent = d.m; }
+  const posWrap = $('qPosWrap');
+  posWrap.innerHTML = '';
+  if(q.dir==='en-ar' && d.p){
+    const s=document.createElement('span'); s.className='pos'; s.textContent=d.p; posWrap.appendChild(s);
+  }
+  const opts = $('opts'); opts.innerHTML='';
+  q.opts.forEach((oi, k)=>{
+    const b = document.createElement('button');
+    b.type='button'; b.className='opt'; b.dataset.oi = oi;
+    const mk = document.createElement('span'); mk.className='mark'; mk.textContent = String(k+1);
+    const tx = document.createElement('span'); tx.className = 'txt' + (q.dir==='en-ar' ? '' : ' en');
+    tx.textContent = textOf(oi, q.dir);
+    b.appendChild(mk); b.appendChild(tx);
+    b.onclick = ()=> answer(oi, b);
+    opts.appendChild(b);
+  });
+  hide($('fb')); hide($('nextBtn'));
+  $('nextBtn').textContent = (state.idx === total-1) ? 'خلص' : 'التالي';
+}
+function answer(oi, btn){
+  if(btn.disabled) return;
+  if(!state.running && state.elapsed === 0) startTimer();
+  else if(!state.running) startTimer();
+  const q = state.qs[state.idx];
+  const d = DATA[q.i];
+  const ok = isCorrect(q, oi);
+  [...$('opts').children].forEach(b=>{
+    b.disabled = true;
+    const bi = Number(b.dataset.oi);
+    if(q.dir==='en-ar'){
+      if(bi === q.i) b.dataset.state = 'ok';
+      else if(bi === oi) b.dataset.state = 'no';
+    } else {
+      if(DATA[bi].m === d.m) b.dataset.state = 'ok';
+      else if(bi === oi) b.dataset.state = 'no';
+    }
+  });
+  state.answers[state.idx] = { opt: oi, ok: ok };
+  const v = $('verdict');
+  v.className = 'verdict ' + (ok ? 'ok' : 'no');
+  v.textContent = ok ? '✓ صح' : '✕ غلط — الصح: ' + textOf(q.i, q.dir);
+  $('fbWord').textContent = d.w;
+  $('fbPos').textContent = d.p || '';
+  $('fbMean').textContent = d.m;
+  $('fbWhere').textContent = d.u + ' · ' + d.l;
+  show($('fb')); show($('nextBtn'));
+  $('scorePill').textContent = state.answers.filter(a=>a && a.ok).length + ' ✓';
+  $('progBar').style.width = ((state.idx+1)/state.qs.length*100) + '%';
+  save();
+}
+$('nextBtn').onclick = ()=>{
+  state.idx++;
+  if(state.idx >= state.qs.length){ finish(); return; }
+  window.scrollTo(0,0);
+  render(); save();
+};
+$('exitBtn').onclick = ()=>{
+  pauseTimer(); save();
+  hide($('quiz')); show($('start'));
+  refreshResume(); window.scrollTo(0,0);
+};
+
+/* ---------- finish ---------- */
+function finish(){
+  pauseTimer();
+  const total = state.qs.length;
+  const answered = state.answers.filter(Boolean);
+  const correct = answered.filter(a=>a.ok).length;
+  const pct = total ? Math.round(correct/total*100) : 0;
+  $('donePct').innerHTML = pct + '<small>%</small>';
+  $('doneLine').textContent = 'جاوبت صح ' + correct + ' من ' + total + ' — الوقت ' + fmtTime(state.elapsed);
+  $('stCorrect').textContent = correct;
+  $('stWrong').textContent = total - correct;
+  const avg = answered.length ? state.elapsed/answered.length : 0;
+  $('stAvg').textContent = (Math.round(avg*10)/10) + 's';
+  const misses = [];
+  state.qs.forEach((q, k)=>{
+    const a = state.answers[k];
+    if(a && !a.ok) misses.push({q, k, a});
+  });
+  const box = $('missList');
+  box.innerHTML = '';
+  if(!misses.length){
+    $('missLabel').textContent = 'مفيش أخطاء';
+    box.innerHTML = '<p class="sub" style="margin:0">كل الأسئلة صح 👏</p>';
+  } else {
+    $('missLabel').textContent = 'الأخطاء (' + misses.length + ')';
+    misses.forEach(({q, k, a})=>{
+      const d = DATA[q.i];
+      const row = document.createElement('div'); row.className='miss';
+      row.innerHTML = '<span class="num">'+(k+1)+'</span>'
+        + '<span class="body"><span class="w">'+escapeHtml(d.w)+'</span> <span class="p" style="font-size:11px">'+escapeHtml(d.p||'')+'</span>'
+        + '<div class="m">'+escapeHtml(d.m)+'</div>'
+        + '<div class="you">انت اخترت: '+escapeHtml(textOf(a.opt, q.dir))+'</div>'
+        + '<div class="you" style="color:var(--muted)">'+escapeHtml(d.u+' · '+d.l)+'</div></span>';
+      box.appendChild(row);
+    });
+  }
+  hide($('quiz')); show($('done'));
+  $('reviewBtn').classList.toggle('hidden', !misses.length);
+  state.misses = misses;
+  clearSaved();
+  window.scrollTo(0,0);
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ---------- buttons ---------- */
+$('startBtn').onclick = ()=>{
+  clearSaved();
+  state.answers = []; state.elapsed = 0;
+  const qs = makeQuestions();
+  begin(qs, null);
+};
+$('againBtn').onclick = ()=>{
+  state.answers = []; state.elapsed = 0;
+  begin(makeQuestions(), null);
+};
+$('reviewBtn').onclick = ()=>{
+  const pairs = (state.misses||[]).map(m=>({i:m.q.i, dir:m.q.dir}));
+  if(!pairs.length) return;
+  state.answers = []; state.elapsed = 0;
+  begin(makeQuestions(pairs), null);
+};
+$('homeBtn').onclick = ()=>{ hide($('done')); show($('start')); refreshResume(); window.scrollTo(0,0); };
+$('resumeBtn').onclick = ()=>{
+  const s = loadSaved();
+  if(!s){ refreshResume(); return; }
+  state.units = new Set(s.units && s.units.length ? s.units : UNIT_ORDER);
+  setDir(s.dir || 'en-ar');
+  begin(s.qs, s);
+};
+function refreshResume(){
+  const s = loadSaved();
+  const btn = $('resumeBtn');
+  if(s){ show(btn); btn.textContent = 'كمّل من حيث وقفت — سؤال ' + (s.idx+1) + ' من ' + s.qs.length; }
+  else hide(btn);
+}
+
+/* ---------- init ---------- */
+$('totalWords').textContent = DATA.length;
+buildUnitChips();
+setDir('en-ar');
+refreshResume();
+</script>
+</body>
+</html>
